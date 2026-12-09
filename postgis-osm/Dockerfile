@@ -5,7 +5,7 @@ RUN apt-get update \
     unzip \
     curl \
     wget \
-    postgis \
+    # postgis \
     osm2pgsql
 
 WORKDIR /work
