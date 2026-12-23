@@ -3,5 +3,5 @@ SELECT
 FROM
     city
     LEFT JOIN address USING(city_id)
-where
-    address.city_id IS NULL;
+WHERE
+    address.address_id IS NULL;

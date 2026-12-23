@@ -1,7 +1,7 @@
 SELECT
     country.country,
-    count(customer.customer_id) AS customer_count,
-    sum(payment.amount) AS total_payment
+    COUNT(DISTINCT customer.customer_id) AS customer_count,
+    SUM(payment.amount) AS total_payment
 FROM
     payment
     LEFT JOIN customer USING (customer_id)

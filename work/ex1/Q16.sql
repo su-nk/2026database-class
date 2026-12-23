@@ -1,6 +1,7 @@
 SELECT
     category.name,
-    SUM(payment.amount)
+    COUNT(rental.rental_id) AS rental_count,
+    SUM(payment.amount) AS total_amount
 FROM
     payment
     LEFT JOIN rental USING (rental_id)

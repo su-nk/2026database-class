@@ -1,8 +1,11 @@
 SELECT
     category.name,
-    SUM(
-        FLOOR(DATE_PART ('epoch', rental.return_date) / 86400) - FLOOR(DATE_PART ('epoch', rental.rental_date) / 86400)
-    ) / COUNT(rental.rental_id) AS avg_rental_duration
+    AVG(
+        DATE_PART (
+            'day',
+            DATE_TRUNC ('day', return_date) - DATE_TRUNC ('day', rental_date)
+        )
+    ) AS avg_rental_duration
 FROM
     payment
     LEFT JOIN rental USING (rental_id)
